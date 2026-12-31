@@ -11,21 +11,51 @@ Write a sample input and a correct answer before using a model. Play the role of
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/machine-learning) · [View PDF](../docs/print/machine-learning.pdf) · [Full-size diagram](../docs/charts/machine-learning.svg)
+
+![Machine Learning flowchart with twelve modules and four checkpoints](../docs/charts/machine-learning.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Define the positive class and a prediction time. Calculate the accuracy of always predicting attendance.
+
+- **Define prediction** — Positive class · Label window · Decision time
+- **Explore inputs** — Class balance · Nulls · Useful signals
+- **Set a baseline** — Majority class · Accuracy · Error count
+
+**Checkpoint** Can you explain why high accuracy may miss every no-show?
 
 ### 2 · Intermediate
 
 Split by time, train a simple baseline and fill out a confusion matrix from held-out examples.
 
+- **Split samples** — Past training · Later validation · Final holdout
+- **Build a pipeline** — Imputation · Encoding · Classifier
+- **Measure performance** — Confusion matrix · Precision · Recall
+
+**Checkpoint** Can you recover precision of 75% and recall of 60%?
+
 ### 3 · Advanced
 
 Change the threshold and calculate missed no-shows and unnecessary reminders. Compare two attendance groups separately.
 
+- **Tune the decision** — Threshold · Reminder budget · Missed visits
+- **Compare models** — Logistic model · Trees · Validation score
+- **Check groups** — Sample size · False positives · Recall gaps
+
+**Checkpoint** Can you choose a cutoff without looking at the final test labels?
+
 ### 4 · Expert
 
 Choose a threshold under a fixed reminder budget. Check calibration over time and specify when to retire the model.
+
+- **Calibrate scores** — Probability bands · Observed frequency · Calibration curve
+- **Watch production** — Delayed labels · Data drift · Feature freshness
+- **Retire responsibly** — Fallback rule · Rollback threshold · Owner
+
+**Checkpoint** Can you identify when reminders no longer justify their cost?
 
 ## What to show
 

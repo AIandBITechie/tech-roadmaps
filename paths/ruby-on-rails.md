@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/ruby-on-rails) · [View PDF](../docs/print/ruby-on-rails.pdf) · [Full-size diagram](../docs/charts/ruby-on-rails.svg)
+
+![Ruby on Rails flowchart with twelve modules and four checkpoints](../docs/charts/ruby-on-rails.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Model authors and titles with associations. Predict the SQL requests needed to display ten book rows.
+
+- **Define records** — Active Record · Migration · Foreign key
+- **Model links** — Belongs to · Has many · Association
+- **Read requests** — Route · Controller · View
+
+**Checkpoint** Can you predict how a view reaches an author’s name?
 
 ### 2 · Intermediate
 
 Capture query counts while rendering a list. Compare accessing each author separately with preloading the association.
 
+- **Query a list** — Where · Order · Limit
+- **Inspect execution** — SQL log · Lazy load · Query count
+- **Load associations** — Includes · Preload · Eager load
+
+**Checkpoint** Does query count remain bounded as the list grows?
+
 ### 3 · Advanced
 
 Add pagination and filtering on a related table. Verify both unique book IDs and displayed author data.
 
+- **Add filters** — Join · Related condition · Distinct IDs
+- **Paginate safely** — Stable order · Page boundary · Repeated author
+- **Test the page** — Empty list · Missing relation · Correct names
+
+**Checkpoint** Do joins preserve the intended number of distinct books?
+
 ### 4 · Expert
 
 Set a query-count regression test across different page sizes. Compare join fan-out with separate preloads and record memory use.
+
+- **Compare cost** — Rows transferred · Object allocation · Round trips
+- **Prevent regression** — Query budget · Strict loading · Integration test
+- **Release safely** — Index migration · Load check · Rollback
+
+**Checkpoint** Can you defend preloading versus a join for this page size?
 
 ## What to show
 

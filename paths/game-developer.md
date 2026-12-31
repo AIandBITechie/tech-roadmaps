@@ -11,21 +11,51 @@ Sketch each screen or frame. If a device or development kit is unavailable, use 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/game-developer) · [View PDF](../docs/print/game-developer.pdf) · [Full-size diagram](../docs/charts/game-developer.svg)
+
+![Game Developer flowchart with twelve modules and four checkpoints](../docs/charts/game-developer.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Sketch an original landing strip, a moving plane and a scoring zone. Define position, velocity and the start state.
+
+- **Design a loop** — Start state · Input · Win condition
+- **Represent motion** — Position · Velocity · Time step
+- **Draw the world** — Coordinates · Camera · Landing zone
+
+**Checkpoint** Can you predict the plane’s position after two seconds?
 
 ### 2 · Intermediate
 
 Implement a fixed physics update and a separate drawing step. Use elapsed time for motion and make restart deterministic.
 
+- **Simulate physics** — Fixed tick · Acceleration · Collision bound
+- **Render frames** — Interpolation · Sprite origin · Display rate
+- **Give feedback** — Landing cue · Score · Restart
+
+**Checkpoint** Is displacement 120 units at both display rates?
+
 ### 3 · Advanced
 
 Test landing at two display rates and add collision checks for a narrow strip. Record a short sequence of player inputs.
 
+- **Handle collisions** — Swept path · Contact point · Narrow runway
+- **Stabilize inputs** — Tick number · Input buffer · Replay
+- **Test playability** — Difficulty · Control latency · Accessible cues
+
+**Checkpoint** Can a fast plane cross the strip without the landing check missing it?
+
 ### 4 · Expert
 
 Replay the inputs under simulated frame stalls. Bound catch-up work and explain any tradeoff between smooth rendering and simulation time.
+
+- **Bound frame cost** — Catch-up limit · Work per tick · Frame budget
+- **Verify replay** — Initial state · Recorded input · Final score
+- **Tune behavior** — Frame stalls · Motion smoothness · Physics drift
+
+**Checkpoint** Do repeat runs produce the same score under controlled stalls?
 
 ## What to show
 

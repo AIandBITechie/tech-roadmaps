@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/laravel) · [View PDF](../docs/print/laravel.pdf) · [Full-size diagram](../docs/charts/laravel.svg)
+
+![Laravel flowchart with twelve modules and four checkpoints](../docs/charts/laravel.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Map a request, stored order and queued job. Decide which work must finish before the response.
+
+- **Trace an order** — Route · Controller · Model
+- **Validate input** — Form request · Required fields · Response
+- **Separate work** — Receipt data · Queue job · Worker
+
+**Checkpoint** Can you show which work is needed before returning a response?
 
 ### 2 · Intermediate
 
 Dispatch receipt work after commit. Have the worker load the saved record by ID and handle a missing order.
 
+- **Commit the order** — Transaction · Order ID · After-commit dispatch
+- **Create the job** — Payload · Queue connection · Handler
+- **Check behavior** — Queue fake · Missing order · Successful send
+
+**Checkpoint** Does a rejected order leave no receipt job?
+
 ### 3 · Advanced
 
 Simulate a worker stopping after sending but before acknowledgment. Design a stable delivery key and bounded retries.
 
+- **Manage retries** — Attempts · Backoff · Timeout
+- **Prevent duplicates** — Delivery key · Provider receipt · Local status
+- **Inspect failures** — Failed jobs · Reason · Safe replay
+
+**Checkpoint** Can job R8 be redelivered without a second receipt?
+
 ### 4 · Expert
 
 Reconcile provider receipts against local attempts and isolate permanent failures. Show how an operator safely replays one order.
+
+- **Reconcile outcomes** — Unknown send status · Provider lookup · Manual review
+- **Scale workers** — Concurrency · Queue age · Throughput
+- **Operate releases** — Worker restart · Payload compatibility · Recovery drill
+
+**Checkpoint** Can an operator replay one failed receipt without resending the batch?
 
 ## What to show
 

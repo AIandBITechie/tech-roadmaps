@@ -11,21 +11,51 @@ Write a sample input and a correct answer before using a model. Play the role of
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/codex) · [View PDF](../docs/print/codex.pdf) · [Full-size diagram](../docs/charts/codex.svg)
+
+![Codex flowchart with twelve modules and four checkpoints](../docs/charts/codex.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Write one issue with a failing example, allowed files and an observable success condition. Use a throwaway local project.
+
+- **Write the issue** — Observed failure · Expected result · Scope
+- **Read the project** — Folder layout · Local conventions · Dependencies
+- **Set limits** — Working directory · Permissions · Network needs
+
+**Checkpoint** Can you reproduce the problem before requesting changes?
 
 ### 2 · Intermediate
 
 Draft a short AGENTS.md with setup and test commands. Compare root guidance with a more specific instruction in a subdirectory.
 
+- **Guide the work** — AGENTS.md · Nested rules · Test commands
+- **Plan a patch** — Relevant files · Small steps · Stop points
+- **Review changes** — Diff · Unexpected files · Dependencies
+
+**Checkpoint** Does the plan include the reporting folder’s totals check?
+
 ### 3 · Advanced
 
 Request a small patch and inspect both changed files and omitted tests. Reproduce the result independently in a clean copy.
 
+- **Test independently** — Known fixture · Negative case · Clean checkout
+- **Inspect evidence** — Command output · Skipped tests · Exit code
+- **Handle ambiguity** — Conflicting instructions · Unclear requirements · Approval boundary
+
+**Checkpoint** Can you distinguish passing tests from checks that never ran?
+
 ### 4 · Expert
 
 Compare two runs from different working directories. Record applicable instructions, command evidence and when human approval is needed.
+
+- **Compare runs** — Starting directory · Loaded context · Changed files
+- **Reduce scope** — Reusable guidance · Focused tasks · Review cost
+- **Prepare handoff** — Commit summary · Remaining risks · Revert plan
+
+**Checkpoint** Can a second reviewer reproduce the change from the issue alone?
 
 ## What to show
 

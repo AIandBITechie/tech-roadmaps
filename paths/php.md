@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/php) · [View PDF](../docs/print/php.pdf) · [Full-size diagram](../docs/charts/php.svg)
+
+![PHP flowchart with twelve modules and four checkpoints](../docs/charts/php.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Trace query parameters from a form into a handler. Give blank, absent and invalid input distinct outcomes.
+
+- **Trace a request** — GET parameters · Server handler · Response
+- **Describe input** — Missing title · Blank query · Invalid value
+- **Render safely** — Template · Text escaping · Error state
+
+**Checkpoint** Can you explain how a missing query differs from an empty search?
 
 ### 2 · Intermediate
 
 Use a prepared PDO statement with a bound title value. Encode text appropriately when rendering the results in HTML.
 
+- **Connect with PDO** — Connection · Prepared statement · Bound value
+- **List results** — Fetch mode · Result count · Empty page
+- **Sort deliberately** — Allowed field · Direction · Tie-breaker
+
+**Checkpoint** Can newest select the correct expression without inserting arbitrary SQL?
+
 ### 3 · Advanced
 
 Map requested sort options to a fixed set of known columns and directions. Cover pagination and empty results with tests.
 
+- **Page results** — Cursor · Stable order · Page size
+- **Handle faults** — Exceptions · Generic response · Private log
+- **Test input** — Unicode text · Unknown label · Repeated title
+
+**Checkpoint** Does each title appear once while paging a stable catalog?
+
 ### 4 · Expert
 
 Profile repeated page requests, add a stable tie-breaker and compare query plans. Keep raw database errors out of responses.
+
+- **Profile queries** — Execution plan · Index fit · Round trips
+- **Control output** — Data minimization · URL encoding · HTML context
+- **Prepare release** — Config separation · Integration tests · Rollback
+
+**Checkpoint** Can the faster query preserve ordering and private diagnostics?
 
 ## What to show
 

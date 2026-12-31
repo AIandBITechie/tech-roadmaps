@@ -11,21 +11,51 @@ Draw components and trace a request on paper. Simulate timing, cost and failure 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/kubernetes) · [View PDF](../docs/print/kubernetes.pdf) · [Full-size diagram](../docs/charts/kubernetes.svg)
+
+![Kubernetes flowchart with twelve modules and four checkpoints](../docs/charts/kubernetes.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Sketch how a Deployment, Pods and a Service fit together. Draw which instances currently receive requests.
+
+- **Identify resources** — Pod · Deployment · Service
+- **Route traffic** — Labels · Selectors · Endpoints
+- **Map lifecycle** — Pending · Running · Ready
+
+**Checkpoint** Can you tell which Pods actually receive requests?
 
 ### 2 · Intermediate
 
 Write a local manifest with a startup check and a readiness check. Trace a slow warm-up without creating a cluster.
 
+- **Describe a workload** — Manifest · Image · Resource requests
+- **Configure health** — Startup probe · Readiness probe · Liveness probe
+- **Test timing** — Period · Timeout · Failure threshold
+
+**Checkpoint** Can a 70-second warm-up finish before restart?
+
 ### 3 · Advanced
 
 Simulate a live process with an unavailable dependency. Decide what should affect traffic and what warrants a container restart.
 
+- **Roll out changes** — Replica count · Max surge · Max unavailable
+- **Handle failures** — Dependency loss · Unavailable Pod · Rollback
+- **Observe health** — Events · Logs · Service metrics
+
+**Checkpoint** Can a database outage avoid a cascade of container restarts?
+
 ### 4 · Expert
 
 Walk a rolling update through lost capacity and a failed readiness check. Set availability limits and specify the condition for rollback.
+
+- **Protect capacity** — Limits · Autoscaling · Disruption budget
+- **Constrain access** — Service account · Role binding · Network policy
+- **Rehearse recovery** — Failed rollout · Old revision · Availability check
+
+**Checkpoint** Can you keep enough ready replicas during rollback?
 
 ## What to show
 

@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/api-design) · [View PDF](../docs/print/api-design.pdf) · [Full-size diagram](../docs/charts/api-design.svg)
+
+![API Design flowchart with twelve modules and four checkpoints](../docs/charts/api-design.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Name the resource and write example requests for creating and reading one reservation. Distinguish malformed input from missing data.
+
+- **Name resources** — Reservation ID · Seat inventory · Caller identity
+- **Use HTTP** — GET and POST · Status codes · Headers
+- **Define the contract** — Required fields · Error body · Example response
+
+**Checkpoint** Can a caller tell malformed input from an unavailable seat?
 
 ### 2 · Intermediate
 
 Describe fields and responses in OpenAPI. Include one success, one validation error and a stable identifier.
 
+- **Describe operations** — OpenAPI paths · Request schemas · Response schemas
+- **Handle collections** — Cursor ordering · Page limits · Filter semantics
+- **Restrict access** — Authentication · Record ownership · Field selection
+
+**Checkpoint** Does the contract describe both success and conflict with examples?
+
 ### 3 · Advanced
 
 Specify an idempotency key scoped to caller and operation. Store the request fingerprint and outcome together with the reservation.
 
+- **Protect retries** — Caller-scoped keys · Payload fingerprint · Stored outcome
+- **Coordinate writes** — Atomic insert · Uniqueness rule · In-flight state
+- **Document failures** — Timeouts · Retry budget · Conflict response
+
+**Checkpoint** Does a repeated request for B2 return the same reservation?
+
 ### 4 · Expert
 
 Race two matching requests and one conflicting reuse of the key. Document retention, in-progress responses and compatibility for existing clients.
+
+- **Evolve safely** — Additive fields · Deprecation notice · Consumer tests
+- **Bound traffic** — Quotas · Backoff · Request deadlines
+- **Verify invariants** — Concurrent callers · Key expiry · Trace correlation
+
+**Checkpoint** Does reusing the same key for C1 fail without creating another booking?
 
 ## What to show
 

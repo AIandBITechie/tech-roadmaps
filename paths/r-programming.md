@@ -11,21 +11,51 @@ Start with a small sample. Name what each row means, the key that identifies it 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/r-programming) · [View PDF](../docs/print/r-programming.pdf) · [Full-size diagram](../docs/charts/r-programming.svg)
+
+![R Programming flowchart with twelve modules and four checkpoints](../docs/charts/r-programming.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Create a small data frame with response ID, group and rating. Inspect character values, factor levels and missing observations.
+
+- **Explore a dataset** — Data frame · Vector · Factor
+- **Recognize missingness** — NA · Zero · Unanswered item
+- **Summarize responses** — Mean · Count · Range
+
+**Checkpoint** Can you explain why the observed mean is 3?
 
 ### 2 · Intermediate
 
 Count responses by group and calculate a mean with an explicit missing-value policy. Report the number used.
 
+- **Clean survey fields** — Type conversion · Factor levels · Invalid ratings
+- **Combine rosters** — Left join · ID uniqueness · Unmatched invitations
+- **Group results** — Respondents · Invitations · Response rate
+
+**Checkpoint** Do all three invitations remain visible with only two replies?
+
 ### 3 · Advanced
 
 Join an invitation roster so people without responses remain visible. Test the key relationship and distinguish missing from a true zero.
 
+- **Visualize differences** — Distribution · Group size · Missingness plot
+- **Compare summaries** — Group means · Weights · Population mix
+- **Test assumptions** — Missing policy · Small groups · Uncertainty
+
+**Checkpoint** Can you distinguish an average response from an average across groups?
+
 ### 4 · Expert
 
 Compare unweighted and group-weighted summaries. Publish a script that rebuilds the tables from raw fictional responses in a clean session.
+
+- **Reproduce analysis** — Script · Package versions · Random seed
+- **Check robustness** — Alternative weights · Sensitivity range · Key validation
+- **Report responsibly** — Denominator · Limits · Annotated plot
+
+**Checkpoint** Can another analyst rebuild the tables in a fresh session?
 
 ## What to show
 

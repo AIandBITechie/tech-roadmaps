@@ -11,21 +11,51 @@ Sketch each screen or frame. If a device or development kit is unavailable, use 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/ios) · [View PDF](../docs/print/ios.pdf) · [Full-size diagram](../docs/charts/ios.svg)
+
+![iOS flowchart with twelve modules and four checkpoints](../docs/charts/ios.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Draw the list, detail and edit screens. Mark which information is a draft and which must persist after quitting.
+
+- **Plan the flow** — List · Detail · Editor
+- **Model a record** — Stable ID · Value types · Optional rating
+- **Separate state** — Draft · Confirmed entry · Navigation
+
+**Checkpoint** Can canceling a draft leave the original book intact?
 
 ### 2 · Intermediate
 
 Build the navigation flow around stable record IDs. Save confirmed edits locally and provide a clear cancel path.
 
+- **Build navigation** — NavigationStack · Route value · Detail lookup
+- **Persist records** — Local storage · Save error · Fetch request
+- **Design feedback** — Progress · Retry · Empty list
+
+**Checkpoint** Can a saved entry be reopened after a fresh launch?
+
 ### 3 · Advanced
 
 Test backgrounding during a save, reopening an existing entry and restoring a detail view whose record was deleted.
 
+- **Trace lifecycle** — Active · Background · Termination
+- **Restore state** — Selected ID · Missing item · Fallback
+- **Work asynchronously** — Task ownership · Cancellation · Main actor
+
+**Checkpoint** Does restoring a deleted book show a useful recovery path?
+
 ### 4 · Expert
 
 Plan a migration from a single rating to multiple ratings. Test interrupted upgrades and accessibility at large text sizes using a simulator or paper traces.
+
+- **Evolve storage** — Schema version · Rating migration · Validation
+- **Test accessibility** — Dynamic Type · VoiceOver · Hit target
+- **Rehearse release** — Interrupted migration · Backup · Rollback plan
+
+**Checkpoint** Can older reading records survive a migration interrupted halfway?
 
 ## What to show
 

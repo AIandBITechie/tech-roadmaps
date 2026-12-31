@@ -11,21 +11,51 @@ Use a local toolchain or trace variables in a table by hand. Start with one norm
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/kotlin) · [View PDF](../docs/print/kotlin.pdf) · [Full-size diagram](../docs/charts/kotlin.svg)
+
+![Kotlin flowchart with twelve modules and four checkpoints](../docs/charts/kotlin.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Model an immutable trip and nullable arrival time. Handle an absent time without substituting midnight.
+
+- **Model a trip** — Data class · Nullable time · Default values
+- **Handle absence** — Safe call · Elvis operator · Smart cast
+- **Express UI state** — Sealed types · When expression · Immutable update
+
+**Checkpoint** Can you represent unknown arrival without inventing midnight?
 
 ### 2 · Intermediate
 
 Load route and weather using two child coroutines in one scope. Return an explicit state for loading, success or failure.
 
+- **Load results** — Suspend function · Coroutine scope · Async and await
+- **Assign work** — Dispatchers · Child jobs · Parent scope
+- **Show progress** — Loading · Content · Failure
+
+**Checkpoint** Can route and weather be requested at the same time?
+
 ### 3 · Advanced
 
 Simulate a screen closing and a slow computation. Add cooperative cancellation checks and release resources on exit.
 
+- **Cancel cleanly** — Job cancellation · isActive · Finally block
+- **Manage deadlines** — Timeout · Resource cleanup · Failure mapping
+- **Test ordering** — Virtual time · Slow weather · Closed screen
+
+**Checkpoint** Does unused work stop after the 100 ms close event?
+
 ### 4 · Expert
 
 Decide whether weather failure should cancel routing. Compare ordinary and supervised child jobs with explicit error handling and tests.
+
+- **Isolate failures** — Supervisor scope · Child error · Partial result
+- **Expose updates** — Flow · StateFlow · Collector lifetime
+- **Define guarantees** — Retry policy · Error precedence · Scope owner
+
+**Checkpoint** Can routing succeed when optional weather fails?
 
 ## What to show
 

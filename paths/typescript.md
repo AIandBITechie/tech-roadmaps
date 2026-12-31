@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/typescript) · [View PDF](../docs/print/typescript.pdf) · [Full-size diagram](../docs/charts/typescript.svg)
+
+![TypeScript flowchart with twelve modules and four checkpoints](../docs/charts/typescript.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 List four states for an upload and the fields each can use. Explain why a failed upload needs an error message.
+
+- **Describe values** — Primitive types · Objects · Optional fields
+- **Represent uploads** — Idle · Uploading · Success or failure
+- **Identify boundaries** — Unknown JSON · Expected fields · Error shape
+
+**Checkpoint** Can you explain why a failed upload needs its own message?
 
 ### 2 · Intermediate
 
 Model a discriminated union with a literal kind. Render each case after narrowing and check that success carries an ID.
 
+- **Define alternatives** — Literal types · Discriminated union · Type alias
+- **Narrow safely** — typeof · Property guard · Switch
+- **Render a panel** — Progress · Success ID · Failure copy
+
+**Checkpoint** Can rendering a success safely access its required ID?
+
 ### 3 · Advanced
 
 Parse an unknown JSON value at the boundary. Reject malformed responses before passing typed data to the component.
 
+- **Validate data** — Unknown input · Runtime checks · Typed result
+- **Handle invalid cases** — Absent ID · Wrong type · Unknown status
+- **Strengthen the project** — Strict null checks · Compiler diagnostics · Test fixtures
+
+**Checkpoint** Does a success payload with no identifier fail before rendering?
+
 ### 4 · Expert
 
 Add a paused state and an exhaustive check. Update all consumers and test backward compatibility with previously saved responses.
+
+- **Extend the state** — Paused case · Exhaustiveness · Never type
+- **Maintain consumers** — Saved data · Migration · Backwards compatibility
+- **Check the change** — Type tests · Runtime tests · Build gate
+
+**Checkpoint** Will the compiler reveal which views still miss the paused state?
 
 ## What to show
 

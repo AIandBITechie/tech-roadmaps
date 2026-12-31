@@ -11,21 +11,51 @@ Write a sample input and a correct answer before using a model. Play the role of
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/ai-engineer) · [View PDF](../docs/print/ai-engineer.pdf) · [Full-size diagram](../docs/charts/ai-engineer.svg)
+
+![AI Engineer flowchart with twelve modules and four checkpoints](../docs/charts/ai-engineer.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Write five fictional policies, one per card. Answer one question by quoting only the matching card ID and a short fact.
+
+- **Define answer rules** — Allowed claims · Required citations · Abstention
+- **Prepare evidence** — Document IDs · Short passages · Source dates
+- **Build a baseline** — Word matching · Top results · Manual checks
+
+**Checkpoint** Can the system decline a refund question that only mentions returns?
 
 ### 2 · Intermediate
 
 Build keyword retrieval over the cards. Return “insufficient evidence” when no card supports an answer.
 
+- **Retrieve context** — Embeddings · Similarity ranking · Metadata filters
+- **Assemble a request** — Instruction boundaries · Context budget · Output schema
+- **Validate the answer** — Required fields · Citation IDs · Unknown response
+
+**Checkpoint** Does every cited ID belong to the returned evidence?
+
 ### 3 · Advanced
 
 Label questions by answerability. Score retrieval separately from whether each generated claim follows from the selected text.
 
+- **Score retrieval** — Recall at k · Ranking errors · Missing sources
+- **Score generation** — Claim support · Answer relevance · False certainty
+- **Test conditions** — Conflicting policies · Stale versions · Paraphrases
+
+**Checkpoint** Can you separate a missed passage from a claim the model invented?
+
 ### 4 · Expert
 
 Compare retrieval settings on unseen paraphrases. Plot grounded answers against response time and set a minimum abstention rate for unsupported cases.
+
+- **Tune the service** — Reranking · Cache scope · Latency budget
+- **Manage releases** — Dataset version · Model comparison · Regression gate
+- **Monitor quality** — Redacted logs · Review queue · Rollback threshold
+
+**Checkpoint** Does the new version improve grounded answers on unseen cases at the same latency?
 
 ## What to show
 

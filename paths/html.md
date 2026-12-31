@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/html) · [View PDF](../docs/print/html.pdf) · [Full-size diagram](../docs/charts/html.svg)
+
+![HTML flowchart with twelve modules and four checkpoints](../docs/charts/html.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Write a page title, one main heading and a form. Associate every input with a persistent visible label.
+
+- **Build a document** — Doctype · Language · Page title
+- **Add structure** — Main region · Headings · Sections
+- **Name controls** — Label · ID · Input name
+
+**Checkpoint** Can a reader identify the email field after entering a value?
 
 ### 2 · Intermediate
 
 Group attendance choices using a fieldset and legend. Select appropriate input types, names and a real submit button.
 
+- **Choose inputs** — Email · Radio group · Submit button
+- **Group choices** — Fieldset · Legend · Required fields
+- **Trace submission** — Form action · Method · Name-value pairs
+
+**Checkpoint** Do selected fields appear under the intended names?
+
 ### 3 · Advanced
 
 Present a linked error summary and connect specific guidance to each invalid input. Keep previously entered values after correction.
 
+- **Explain errors** — Summary link · Field description · Invalid state
+- **Retain input** — Valid values · Server feedback · Correction
+- **Navigate by key** — Tab order · Focus · Submit
+
+**Checkpoint** Can a keyboard user fix the email without losing the session?
+
 ### 4 · Expert
 
 Try keyboard-only use, enlarged text and a screen reader where available. Compare the submitted name-value pairs with the visible choices.
+
+- **Check accessibility** — Screen reader · Zoom · Accessible name
+- **Test robustness** — Scripts off · Slow response · Repeat submit
+- **Review semantics** — Native controls · Validation limits · Server checks
+
+**Checkpoint** Does the complete flow work without relying on placeholder text?
 
 ## What to show
 

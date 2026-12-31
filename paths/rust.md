@@ -11,21 +11,51 @@ Use a local toolchain or trace variables in a table by hand. Start with one norm
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/rust) · [View PDF](../docs/print/rust.pdf) · [Full-size diagram](../docs/charts/rust.svg)
+
+![Rust flowchart with twelve modules and four checkpoints](../docs/charts/rust.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Mark which scope owns an input string. Borrow a slice to read a field without allocating a second string.
+
+- **Trace ownership** — String owner · Move · Drop
+- **Borrow data** — Reference · Mutable borrow · Slice
+- **Inspect text** — UTF-8 · Byte length · Character boundary
+
+**Checkpoint** Can you explain who owns Málaga after parsing?
 
 ### 2 · Intermediate
 
 Return a parsed value or a descriptive Result. Test empty fields and non-ASCII text with safe string operations.
 
+- **Parse a record** — Split once · Trim · Number parsing
+- **Handle errors** — Result · Error type · Question mark operator
+- **Test inputs** — Empty name · Invalid value · Accented text
+
+**Checkpoint** Can an invalid reading return an error without panicking?
+
 ### 3 · Advanced
 
 Compare a structure holding borrowed slices with one owning strings. Explain what must remain alive in each design.
 
+- **Compare lifetimes** — Input borrow · Returned reference · Owned value
+- **Reuse storage** — Buffer clearing · Slice lifetime · Copy selected text
+- **Enforce safety** — Compiler diagnostic · Scope · Mutation boundary
+
+**Checkpoint** Does the name remain valid after the buffer is reused?
+
 ### 4 · Expert
 
 Process a stream that reuses its input buffer. Measure allocations and decide when selected values must be copied into owned storage.
+
+- **Measure costs** — Allocation count · Throughput · Peak memory
+- **Design a parser** — Iterator interface · Borrowed result · Owned fallback
+- **Stress the boundary** — Long record · Truncated input · Error context
+
+**Checkpoint** Can you justify exactly where copying is necessary?
 
 ## What to show
 

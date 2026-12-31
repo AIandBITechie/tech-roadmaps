@@ -11,21 +11,51 @@ Start with a small sample. Name what each row means, the key that identifies it 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/data-analyst) · [View PDF](../docs/print/data-analyst.pdf) · [Full-size diagram](../docs/charts/data-analyst.svg)
+
+![Data Analyst flowchart with twelve modules and four checkpoints](../docs/charts/data-analyst.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Define waiting time as the interval from arrival to first service. Flag negative durations and missing end times.
+
+- **Define the unit** — Arrival · First service · Pending visit
+- **Clean the sample** — Time zones · Negative waits · Missing times
+- **Explore spread** — Median · Percentile · Histogram
+
+**Checkpoint** Can you distinguish a four-minute median from the visitor still waiting?
 
 ### 2 · Intermediate
 
 Plot counts, medians and upper percentiles by shift. Keep pending visits in a separate column.
 
+- **Build a summary** — Group by site · Shift · Volume
+- **Choose a view** — Box plot · Time trend · Open queue
+- **Check totals** — Distinct visits · Source count · Outliers
+
+**Checkpoint** Do the completed and pending counts add up?
+
 ### 3 · Advanced
 
 Compare sites within shifts before comparing overall medians. Describe how differing workloads can reverse the apparent ranking.
 
+- **Compare fairly** — Shift mix · Within-group rates · Weighting
+- **Account for cutoff** — Open duration · Censoring · Follow-up window
+- **Test assumptions** — Extreme values · Missing shifts · Alternate cutoffs
+
+**Checkpoint** Could the ranking reverse after adjusting for the shift mix?
+
 ### 4 · Expert
 
 Publish a sensitivity analysis for unresolved visits. Give the decision maker a range and a short list of facts that could change your recommendation.
+
+- **Quantify limits** — Uncertainty · Sample size · Sensitivity range
+- **Inform a decision** — Staffing option · Cost · Expected effect
+- **Reproduce the work** — Source snapshot · Query version · Metric definition
+
+**Checkpoint** Can you say which missing outcomes would change the staffing decision?
 
 ## What to show
 

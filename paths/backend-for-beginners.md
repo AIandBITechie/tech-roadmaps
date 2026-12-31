@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/backend-for-beginners) · [View PDF](../docs/print/backend-for-beginners.pdf) · [Full-size diagram](../docs/charts/backend-for-beginners.svg)
+
+![Backend for Beginners flowchart with twelve modules and four checkpoints](../docs/charts/backend-for-beginners.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 On two cards write a request for book 7 and the matching book. Label the method, path and returned data.
+
+- **Name the parties** — Browser · Server · Message
+- **Choose a resource** — Library · Book · Number
+- **Draw the exchange** — Request · Lookup · Response
+
+**Checkpoint** Can you point to the part that identifies book 7?
 
 ### 2 · Intermediate
 
 Write a second response for a missing book. Use 200 for the existing record and 404 for one that cannot be found.
 
+- **Ask for a book** — GET · Path · Identifier
+- **Describe a reply** — Status code · Headers · Body
+- **Try two cards** — Existing title · Missing title · Empty list
+
+**Checkpoint** Can you explain when to use 200 and when to use 404?
+
 ### 3 · Advanced
 
 Use a dictionary to simulate the handler. Reject a malformed identifier separately from a valid but missing one.
 
+- **Build a paper handler** — Dictionary · Key lookup · Return value
+- **Check input** — Number · Missing ID · Wrong shape
+- **Write examples** — Book 7 · Book 8 · Bad identifier
+
+**Checkpoint** Can a malformed request be distinguished from a valid missing record?
+
 ### 4 · Expert
 
 Design a tiny contract test that another learner can run by hand. Extend it to distinguish an empty collection from an absent individual book.
+
+- **Prepare a test** — Request card · Expected status · Expected body
+- **Try an empty catalog** — Existing collection · Zero records · Empty array
+- **Share the exercise** — Instructions · Test table · Correction
+
+**Checkpoint** Can a classmate predict all replies with no extra hints?
 
 ## What to show
 

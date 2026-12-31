@@ -11,21 +11,51 @@ Draw components and trace a request on paper. Simulate timing, cost and failure 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/linux) · [View PDF](../docs/print/linux.pdf) · [Full-size diagram](../docs/charts/linux.svg)
+
+![Linux flowchart with twelve modules and four checkpoints](../docs/charts/linux.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Draw a directory tree and label the owner, group and mode for every component. Compare listing a directory with traversing it.
+
+- **Navigate paths** — Root · Working directory · Symbolic links
+- **Identify processes** — User ID · Group ID · Service account
+- **Inspect files** — File type · Owner · Mode bits
+
+**Checkpoint** Can you name the identity that needs to read the report?
 
 ### 2 · Intermediate
 
 Use sample permission strings to decide whether a service account can reach a file. Check parent directories before the final file.
 
+- **Interpret modes** — Read · Write · Execute
+- **Traverse folders** — Search permission · Directory listing · Ancestor checks
+- **Compare identities** — Owner · Group · Other
+
+**Checkpoint** Can a readable file still fail because a parent blocks traversal?
+
 ### 3 · Advanced
 
 Design a shared output directory with separate writer and reader roles. Trace creation defaults and files replaced by rename.
 
+- **Design shared access** — Writer role · Reader group · Creation mask
+- **Trace replacement** — Temporary file · Rename · New ownership
+- **Inspect diagnostics** — Service log · Permission errors · Path resolution
+
+**Checkpoint** Will a rotated report inherit the intended access model?
+
 ### 4 · Expert
 
 Rehearse a failed rotation with a fictional identity. Document the smallest permission change that restores service and preserves isolation.
+
+- **Check constraints** — ACLs · Mount options · Service isolation
+- **Rehearse rotation** — Before snapshot · Replacement · Reader test
+- **Limit changes** — Minimal permission · Recovery note · Audit
+
+**Checkpoint** Can you restore access without making the report world-readable?
 
 ## What to show
 

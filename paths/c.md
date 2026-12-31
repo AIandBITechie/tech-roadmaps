@@ -11,21 +11,51 @@ Use a local toolchain or trace variables in a table by hand. Start with one norm
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/c) · [View PDF](../docs/print/c.pdf) · [Full-size diagram](../docs/charts/c.svg)
+
+![C flowchart with twelve modules and four checkpoints](../docs/charts/c.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Draw four integer slots and mark valid indexes. Track capacity and the number of initialized samples separately.
+
+- **Represent data** — Integer widths · Signedness · Limits
+- **Draw memory** — Array slots · Index zero · Initialization
+- **Pass inputs** — Pointer · Count · Capacity
+
+**Checkpoint** Can you mark every valid index of four slots?
 
 ### 2 · Intermediate
 
 Write a function that accepts a pointer and a length. Compute the minimum and report an empty input explicitly.
 
+- **Write functions** — Parameters · Return status · Output value
+- **Scan readings** — Loop bounds · Minimum · Empty input
+- **Check builds** — Compiler warnings · Assertions · Small fixtures
+
+**Checkpoint** Does an empty input avoid reading the first element?
+
 ### 3 · Advanced
 
 Turn the array into a circular buffer. Trace which slot is overwritten by the fifth sample and test wrapping twice.
 
+- **Create a ring** — Head index · Logical size · Wraparound
+- **Handle limits** — Zero capacity · Full buffer · Replacement
+- **Track lifetime** — Stack storage · Allocation · Release
+
+**Checkpoint** Do five inserts retain readings 6 through 15 in order?
+
 ### 4 · Expert
 
 Specify ownership and lifetime at the interface. Exercise zero capacity, boundary lengths and arithmetic limits with warnings and runtime checks enabled.
+
+- **Define ownership** — Borrowed buffer · Mutation rules · Error contract
+- **Inspect execution** — Debugger · Runtime checks · Boundary tests
+- **Measure cost** — Fixed footprint · Insert cost · Traversal
+
+**Checkpoint** Can you justify the lifetime and space bound of the buffer?
 
 ## What to show
 

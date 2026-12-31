@@ -11,21 +11,51 @@ Choose an audience, the decision they face and one constraint. Rehearse it with 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/product-manager) · [View PDF](../docs/print/product-manager.pdf) · [Full-size diagram](../docs/charts/product-manager.svg)
+
+![Product Manager flowchart with twelve modules and four checkpoints](../docs/charts/product-manager.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Define the eligible population, entry point and success event. Separate a user goal from a requested feature.
+
+- **Frame a problem** — Target audience · Barrier · Desired result
+- **Set the funnel** — Entry · Session choice · Completion
+- **Define success** — Denominator · Time window · Repeat visits
+
+**Checkpoint** Can you find the 40% loss among session choosers?
 
 ### 2 · Intermediate
 
 Build a funnel from 100 fictional visits. Identify the largest drop and propose one reason that can be checked.
 
+- **Choose a hypothesis** — Observation · Possible cause · Prediction
+- **Prioritize work** — Reach · Effort · Uncertainty
+- **Specify a trial** — Change · Primary metric · Support guardrail
+
+**Checkpoint** Can the proposed result disprove your hypothesis?
+
 ### 3 · Advanced
 
 Write an experiment brief with one primary metric, a guardrail for support requests and a rule for ending the test.
 
+- **Design comparison** — Random allocation · Cohort · Sample plan
+- **Check tracking** — Event names · Duplicate events · Missing steps
+- **Review segments** — Device · Traffic source · Returning users
+
+**Checkpoint** Can a different mix of visitors explain the apparent improvement?
+
 ### 4 · Expert
 
 Compare changes by device and traffic source. Make a launch decision that describes uncertainty, reversibility and opportunity cost.
+
+- **Decide on rollout** — Effect size · Uncertainty · Stop rule
+- **Manage tradeoffs** — Opportunity cost · Reversibility · Support capacity
+- **Follow up** — Adoption · Retention · Decision log
+
+**Checkpoint** Can you explain what evidence would reverse the launch decision?
 
 ## What to show
 

@@ -11,21 +11,51 @@ Start with a small sample. Name what each row means, the key that identifies it 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/microsoft-fabric) · [View PDF](../docs/print/microsoft-fabric.pdf) · [Full-size diagram](../docs/charts/microsoft-fabric.svg)
+
+![Microsoft Fabric flowchart with twelve modules and four checkpoints](../docs/charts/microsoft-fabric.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Sketch a file landing area, a managed table and a report. Define one check-in event and a durable business key.
+
+- **Map the platform** — Workspace · OneLake · Capacity concept
+- **Understand storage** — Files · Delta tables · Lakehouse
+- **Define an event** — Business key · Event time · Revision
+
+**Checkpoint** Can you distinguish a corrected event from a new check-in?
 
 ### 2 · Intermediate
 
 Separate raw arrivals, validated events and daily totals. Use local CSV files and SQLite views to model the layers for free.
 
+- **Ingest records** — Data pipeline · Dataflow Gen2 · Notebook
+- **Organize layers** — Raw arrivals · Validated records · Daily summary
+- **Query the result** — SQL analytics endpoint · Views · Row reconciliation
+
+**Checkpoint** Can the local CSV and SQL simulation match the two-event sample?
+
 ### 3 · Advanced
 
 Introduce a corrected timestamp and a late arrival. Rebuild both affected dates and compare counts with a complete replay.
 
+- **Process corrections** — Merge keys · Version precedence · Affected dates
+- **Build the model** — Direct Lake · Relationships · DAX measures
+- **Coordinate refresh** — Dependencies · Completion signal · Failure handling
+
+**Checkpoint** Does moving E1 to Tuesday leave Monday at zero and Tuesday at two?
+
 ### 4 · Expert
 
 Map the local design to a Fabric lakehouse, SQL analytics endpoint and semantic model. Document refresh dependencies, access boundaries and a reconciliation query.
+
+- **Manage access** — Workspace roles · Item permissions · Data access tests
+- **Measure cost** — Capacity usage · File layout · Query duration
+- **Release safely** — Deployment stages · Lineage · Rebuild checks
+
+**Checkpoint** Can you identify the failed layer before republishing totals?
 
 ## What to show
 

@@ -11,21 +11,51 @@ Choose an audience, the decision they face and one constraint. Rehearse it with 
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/system-design) · [View PDF](../docs/print/system-design.pdf) · [Full-size diagram](../docs/charts/system-design.svg)
+
+![System Design flowchart with twelve modules and four checkpoints](../docs/charts/system-design.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Estimate peak arrivals, service time and the number of seats. State the invariant that a seat has at most one owner.
+
+- **Estimate demand** — Arrivals · Service time · Seat count
+- **Define invariants** — One owner · Hold expiry · Confirmed sale
+- **Set objectives** — Latency · Availability · Fairness
+
+**Checkpoint** Can you separate accepted requests from confirmed bookings?
 
 ### 2 · Intermediate
 
 Sketch an admission queue, reservation operation and expiry process. Draw the exact moment a hold becomes a sale.
 
+- **Draw components** — Admission queue · Reservation service · Data store
+- **Manage holds** — Expiry time · Conditional change · Release
+- **Define responses** — Pending · Sold out · Confirmed
+
+**Checkpoint** Can you name the instant a temporary hold becomes a sale?
+
 ### 3 · Advanced
 
 Model timeouts, retries and stale availability displays. Limit retries and give the authoritative store the final decision.
 
+- **Control overload** — Rate limit · Bounded queue · Backpressure
+- **Survive retries** — Idempotency key · Timeout · Duplicate response
+- **Protect correctness** — Atomic update · Stale view · Reconciliation
+
+**Checkpoint** Can you derive 1,800 queued requests after one overloaded minute?
+
 ### 4 · Expert
 
 Run a tabletop surge above capacity. Compare early rejection with longer queues using completion rate, tail latency and fairness.
+
+- **Compare policies** — Early rejection · Longer queues · Wait estimate
+- **Simulate faults** — Slow dependency · Lost worker · Delayed expiry
+- **Defend tradeoffs** — Throughput · Tail delay · Equal access
+
+**Checkpoint** Can you recover without overselling or hiding the true wait?
 
 ## What to show
 

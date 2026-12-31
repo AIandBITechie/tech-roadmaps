@@ -11,21 +11,51 @@ Use a local page or draw request and response cards. Label exactly what the pers
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/vue) · [View PDF](../docs/print/vue.pdf) · [Full-size diagram](../docs/charts/vue.svg)
+
+![Vue flowchart with twelve modules and four checkpoints](../docs/charts/vue.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Create reactive records for three items and a search term. Decide which values are inputs and which are derived.
+
+- **Build a view** — Template · Reactive record · Event binding
+- **Model inventory** — Item ID · Price · Search term
+- **Identify derived data** — Visible list · Subtotal · Empty state
+
+**Checkpoint** Can you separate the source records from the views calculated from them?
 
 ### 2 · Intermediate
 
 Compute the visible items and subtotal from the same filtered collection. Use stable keys when rendering rows.
 
+- **Use reactivity** — ref · reactive · Computed getter
+- **Render items** — v-for · Stable key · Conditional output
+- **Connect inputs** — v-model · Reset action · Shared state
+
+**Checkpoint** Does filtering to pears show exactly 180 cents?
+
 ### 3 · Advanced
 
 Keep computed getters free of writes. Use a watcher for an external side effect and cancel obsolete work when input changes.
 
+- **Separate effects** — Computed value · Watcher · Cleanup
+- **Avoid mutation** — Copied array · Sorted view · Source order
+- **Manage async work** — Search token · Request cancel · Latest response
+
+**Checkpoint** Can a delayed response leave the current filtered subtotal intact?
+
 ### 4 · Expert
 
 Profile a large list and test a late response after filters change. Show that displayed rows and totals always describe the same snapshot.
+
+- **Profile updates** — Render trace · Computed dependency · List size
+- **Optimize the list** — Stable props · Pagination · Windowing
+- **Validate behavior** — Rapid inputs · Removed items · Refresh
+
+**Checkpoint** Do display rows and totals still come from one consistent snapshot?
 
 ## What to show
 

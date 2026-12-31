@@ -11,21 +11,51 @@ Write a sample input and a correct answer before using a model. Play the role of
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/ai-agents) · [View PDF](../docs/print/ai-agents.pdf) · [Full-size diagram](../docs/charts/ai-agents.svg)
+
+![AI Agents flowchart with twelve modules and four checkpoints](../docs/charts/ai-agents.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Sketch a loop with an observation, a proposed action and a stop condition. Compare it with a fixed two-step lookup.
+
+- **Map the objective** — User intent · Allowed outcomes · Human handoff
+- **Choose a workflow** — Fixed sequence · Router · Agent loop
+- **Describe state** — Request ID · Prior observations · Stop rule
+
+**Checkpoint** Can a fixed lookup answer the easy case in fewer steps?
 
 ### 2 · Intermediate
 
 Give a simulated agent two tools, search and draft. Define allowed fields and return a trace for each call.
 
+- **Specify tools** — Input types · Output fields · Read permission
+- **Ground replies** — Record IDs · Missing fields · Conflicting facts
+- **Limit autonomy** — Draft only · Call budget · Approval point
+
+**Checkpoint** Does a missing room produce a clarification instead of an invented location?
+
 ### 3 · Advanced
 
 Feed it a missing record and two conflicting records. Cap tool calls at three and route uncertainty to a person.
 
+- **Trace behavior** — Step log · Tool outcome · Final justification
+- **Handle failure** — Timeout · Repeated lookup · Safe exit
+- **Separate trust** — User authority · Retrieved text · Tool enforcement
+
+**Checkpoint** Does a note in a record leave the allowed tool list unchanged?
+
 ### 4 · Expert
 
 Replay 20 cases against a fixed workflow. Count correct resolutions, unnecessary calls and attempted actions beyond scope. Keep the simpler design on a tie.
+
+- **Design an evaluation** — Held-out tickets · Expected actions · Disallowed actions
+- **Compare systems** — Resolution rate · Calls per case · Review minutes
+- **Release carefully** — Versioned tools · Staged rollout · Disable switch
+
+**Checkpoint** Can you justify an agent over the fixed workflow on the same 20 tickets?
 
 ## What to show
 

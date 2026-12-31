@@ -11,21 +11,51 @@ Write a sample input and a correct answer before using a model. Play the role of
 
 ## Roadmap
 
+[Open interactive map](https://aiandbitechie.github.io/tech-roadmaps/#path/mlops) · [View PDF](../docs/print/mlops.pdf) · [Full-size diagram](../docs/charts/mlops.svg)
+
+![MLOps flowchart with twelve modules and four checkpoints](../docs/charts/mlops.svg)
+
+Follow each row from left to right. Try the project task and answer the checkpoint before continuing. If the answer is no, revisit that row and test the example again.
+
 ### 1 · Beginner
 
 Record a model ID, dataset snapshot, feature recipe and evaluation score for two fictional runs.
+
+- **Inventory a run** — Model ID · Data snapshot · Feature recipe
+- **Define outcomes** — Target · Score · Baseline
+- **Track dependencies** — Environment · Code revision · Units
+
+**Checkpoint** Can you identify exactly which units each model expects?
 
 ### 2 · Intermediate
 
 Build a repeatable validation checklist for missing values, expected ranges and performance against a baseline.
 
+- **Validate data** — Schema · Range checks · Missing rate
+- **Automate training** — Repeatable split · Feature pipeline · Evaluation
+- **Register artifacts** — Version · Metrics · Approval
+
+**Checkpoint** Can you reconstruct run A from its register entry?
+
 ### 3 · Advanced
 
 Simulate a shadow release. Log prediction distributions separately from quality metrics that require delayed labels.
 
+- **Test a candidate** — Shadow traffic · Prediction difference · Latency
+- **Watch shifts** — Inputs · Prediction distribution · Delayed labels
+- **Gate release** — Quality floor · Error budget · Fallback
+
+**Checkpoint** Can you distinguish an input shift from confirmed quality loss?
+
 ### 4 · Expert
 
 Rehearse rollback when a new feature disappears. Restore compatible preprocessing and model versions together and verify the baseline can still serve.
+
+- **Roll back together** — Feature version · Model version · Serving config
+- **Rehearse failure** — Missing field · Unit change · Incompatible schema
+- **Plan retraining** — Trigger · Review · Retirement
+
+**Checkpoint** Can the previous model serve correct inputs after a rollback?
 
 ## What to show
 
