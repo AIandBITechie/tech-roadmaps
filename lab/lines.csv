@@ -1,0 +1,7 @@
+line_id,order_id,venue,buyer,status,cents
+L1,O1,East,A,Paid,700
+L2,O1,East,A,Paid,300
+L3,O2,East,B,Paid,1000
+L4,O3,West,A,Paid,2000
+L5,O4,West,C,Canceled,600
+L6,O5,East,B,Canceled,400
