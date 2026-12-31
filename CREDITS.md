@@ -8,6 +8,10 @@
 
 Thanks to Kamran Ahmed and the [roadmap.sh community](https://github.com/nilbuild/developer-roadmap) for the idea of making technical learning paths easy to find. This independent project uses new project briefs, exercises and answers. The reference project retains its [own terms](https://github.com/nilbuild/developer-roadmap/blob/master/license).
 
+## Visual roadmaps
+
+The [roadmap.sh directory](https://roadmap.sh/) and [Power BI page](https://roadmap.sh/power-bi) informed the request for a visual learning sequence. All 100 diagrams in this project use original project checkpoints, a new layout and an independent drawing implementation. Microsoft Learn’s [PL-300 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300) informed the coverage of [Power BI](paths/power-bi.md). The links below connect each subject to its technical references.
+
 ## Source notes
 
 The links below point to technical references, courses and background reading for this edition, prepared December 30, 2026. Product behavior changes. Check documentation for the version you use. References support the concepts. The fictional scenarios, numbers and suggested milestones are project exercises.
