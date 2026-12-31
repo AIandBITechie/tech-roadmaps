@@ -29,6 +29,23 @@ input[type=checkbox]{accent-color:#046653;transform:scale(1.35)}.step:has(input:
 footer{padding-top:25px;padding-bottom:35px;font-size:14px;color:#365169;border-top:1px solid #bdcdc8}footer a{margin-right:12px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db6719;outline-offset:4px}
 .choice{text-align:left;display:block;width:100%;margin:9px 0}.choice[aria-pressed=true]{background:#e2f3ec;border:2px solid #00685e}.result{color:#07544a;font-weight:550;padding-top:10px}
 @media(max-width:740px){.art{display:none}nav,main,footer{padding-left:18px;padding-right:18px}nav{gap:13px;min-height:66px;font-size:14px}nav a:first-child{font-size:17px;gap:7px}nav b{width:31px;height:31px}main{padding-top:27px}.card{min-height:170px}.controls>*{flex:1}.block,details{padding:17px}.step{gap:12px}.lead{font-size:17px}.count{gap:15px}nav a.repo{display:none}}
+.mapbar,.jumpto{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 22px}
+.mapbar a,.book{display:inline-block;padding:9px 14px;border:1px solid #aac4b9;border-radius:8px;font-size:15px;font-weight:650;text-decoration:none;background:white;color:#0a5d51}.mapbar a:first-child{background:#076254;color:white}.mapbar a:hover,.book:hover{text-decoration:underline}
+article.road{max-width:1000px}.road .lead{max-width:unset}
+.routebox{background:#fff;border:1px solid #cbdad7;border-radius:16px;padding:20px 24px;position:relative;--accent:#006553;--wash:#e0f4e8}
+.routebox:nth-of-type(2){--accent:#1b537f;--wash:#e1effb}.routebox:nth-of-type(3){--accent:#584492;--wash:#efebff}.routebox:nth-of-type(4){--accent:#99480b;--wash:#fff0da}
+.routebox+.routebox{margin-top:43px}.routebox+.routebox:before{content:"↓";position:absolute;top:-46px;left:calc(50% - 10px);font-size:28px;font-weight:bold;color:#355364}
+.routebox h3{color:var(--accent);display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px;font-size:22px}
+.routebox h3 small{color:var(--accent);background:var(--wash);padding:5px 10px;border-radius:8px;letter-spacing:.75px}
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:17px 0}.unit{position:relative;display:block;border:1px solid #bdcfcc;border-radius:10px;cursor:pointer}
+.unit:hover{box-shadow:0 0 0 2px var(--accent)}.unit:has(input:checked){background:var(--wash);border-color:var(--accent)}.unit .topic{display:flex;align-items:center;gap:9px;border-radius:9px 9px 0 0;background:var(--wash);font-weight:700;font-size:16px;line-height:1.3;padding:13px 10px;color:var(--accent)}
+.unit input,.checkline input{accent-color:var(--accent);flex-shrink:0}.unit .skill{display:block;margin:7px 13px;padding-left:15px;font-size:15px;position:relative}.unit .skill:before{content:"";display:block;width:5px;height:5px;background:var(--accent);position:absolute;top:9px;left:0;border-radius:2px}
+.unit .skill:last-child{margin-bottom:13px}.unit+.unit:before{position:absolute;left:-27px;top:calc(50% - 16px);font-size:23px;content:"→";color:var(--accent)}
+.checkline{display:flex;align-items:flex-start;gap:13px;padding:13px 16px;background:var(--wash);border-radius:9px;cursor:pointer}.checkline input{margin-top:6px}.checkline b{color:var(--accent);display:block}
+.routebox .clue{font-size:14px;margin:12px 0 0;color:#355364}.road .block.seed{margin:14px 0}.jumpto button{font-size:14px;padding:6px 11px}
+.road h2 small{letter-spacing:0.7px;display:inline-block}
+@media(max-width:860px){.modules{grid-template-columns:1fr}.unit+.unit:before{content:"↓";left:calc(50% - 9px);top:-34px}.routebox{padding:15px}.mapbar{gap:7px}.mapbar a{padding:8px 10px;font-size:14px}.routebox h3{font-size:20px}.unit .topic{font-size:17px}}
+@media print{header,footer,.jumpto,.mapbar,.book,.controls,.alphabet{display:none}body,main{background:white;padding:0}.routebox{break-inside:avoid}article{max-width:100%}}
 </style>
 </head>
 <body>
@@ -52,7 +69,7 @@ const src=x=>'<h2>Read further</h2><ul>'+x.sources.filter(r=>r[1].startsWith('ht
 function heading(t){document.title=t+' · Tech Roadmaps · Mohith Reddy'}
 function home(){
  heading('All paths');
- root.innerHTML='<div class="mast"><div><p class="stamp">Mohith Reddy &nbsp; / &nbsp; 100 free roadmaps</p><h1>What will you build?</h1><p class="lead">Choose a technology. Start with a small example, work through four levels and check your answer.</p></div><svg class="art" viewBox="0 0 230 150" aria-hidden="true"><path d="M24 119H83V76H149V30H206" fill="none" stroke="#155548" stroke-width="6" stroke-linejoin="round"/><g stroke="#10273b" stroke-width="4"><circle cx="24" cy="119" r="14" fill="#f7b67f"/><circle cx="83" cy="76" r="14" fill="#c9e3fc"/><circle cx="149" cy="30" r="14" fill="#9de0b5"/><path d="M205 10L225 30 205 50 185 30Z" fill="#faeb97"/></g></svg></div><div class="controls"><input type="search" id="search" aria-label="Search paths and projects" placeholder="Search SQL, cloud, React…"><select id="group" aria-label="Learning area"><option value="">All areas</option>'+[...new Set(paths.map(x=>x.group))].sort().map(g=>'<option>'+h(g)+'</option>').join('')+'</select><button id="mine">My progress</button><button id="reset">Reset filters</button></div><div class="alphabet" id="letters"></div><div class="count"><span id="count" role="status"></span><a href="'+repo+'lab/README.md">Try the sales lab ↗</a></div><div id="grid" class="grid"></div>';
+ root.innerHTML='<div class="mast"><div><p class="stamp">Mohith Reddy &nbsp; / &nbsp; 100 free roadmaps</p><h1>What will you build?</h1><p class="lead">Choose a technology. Start with a small example, follow the flowchart and check your work at each level.</p><a class="book" href="https://aiandbitechie.github.io/tech-roadmaps/Tech-Roadmaps.pdf">All 100 printable roadmaps ↗</a></div><svg class="art" viewBox="0 0 230 150" aria-hidden="true"><path d="M24 119H83V76H149V30H206" fill="none" stroke="#155548" stroke-width="6" stroke-linejoin="round"/><g stroke="#10273b" stroke-width="4"><circle cx="24" cy="119" r="14" fill="#f7b67f"/><circle cx="83" cy="76" r="14" fill="#c9e3fc"/><circle cx="149" cy="30" r="14" fill="#9de0b5"/><path d="M205 10L225 30 205 50 185 30Z" fill="#faeb97"/></g></svg></div><div class="controls"><input type="search" id="search" aria-label="Search topics, skills and projects" placeholder="Search topics, skills or projects…"><select id="group" aria-label="Learning area"><option value="">All areas</option>'+[...new Set(paths.map(x=>x.group))].sort().map(g=>'<option>'+h(g)+'</option>').join('')+'</select><button id="mine">My progress</button><button id="reset">Reset filters</button></div><div class="alphabet" id="letters"></div><div class="count"><span id="count" role="status"></span><a href="'+repo+'lab/README.md">Try the sales lab ↗</a></div><div id="grid" class="grid"></div>';
  one('search').value=query;one('group').value=group;
  one('search').oninput=e=>{query=e.target.value;letter='';cards()};
  one('group').onchange=e=>{group=e.target.value;letter='';cards()};
@@ -63,16 +80,34 @@ function home(){
  cards()
 }
 function cards(){
- let result=paths.filter(x=>(!mine||done(x))&&(!letter||x.name[0].toUpperCase()===letter)&&(!group||x.group===group)&&[x.name,x.project,x.group].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ let result=paths.filter(x=>(!mine||done(x)||unitsDone(x))&&(!letter||x.name[0].toUpperCase()===letter)&&(!group||x.group===group)&&[x.name,x.project,x.group,...x.flow.flat(4)].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  for(let b of [one('mine'),...one('letters').children]){let active=b.id==='mine'?mine:b.value===letter;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
  one('count').textContent=result.length+' of '+paths.length+' paths';
- one('grid').innerHTML=result.map(x=>'<a class="card" href="#path/'+h(x.id)+'"><small>'+h(x.group)+'</small><h2>'+h(x.name)+'</h2><p>'+h(x.project)+'</p><div class="bottom">'+(done(x)?done(x)+' of 4 complete':'View roadmap')+' <span>→</span></div></a>').join('')||'<p>No matching paths. Reset the filters or mark a stage complete to see it in My progress.</p>';
+ one('grid').innerHTML=result.map(x=>'<a class="card" href="#path/'+h(x.id)+'"><small>'+h(x.group)+'</small><h2>'+h(x.name)+'</h2><p>'+h(x.project)+'</p><div class="bottom">'+(unitsDone(x)?unitsDone(x)+' of 12 modules':'View roadmap')+' <span>→</span></div></a>').join('')||'<p>No matching paths. Reset the filters or mark a stage complete to see it in My progress.</p>';
+}
+const site='https://aiandbitechie.github.io/tech-roadmaps/';
+function moduleKey(x,i,j){return x.id+'-skill-'+(i*3+j)}
+function marked(x,i,j){return saved[moduleKey(x,i,j)]??stages(x)[i]}
+function unitsDone(x){return x.flow.reduce((s,[items],i)=>s+items.filter((_,j)=>marked(x,i,j)).length,0)}
+function mapHTML(x){
+ return '<div class="mapbar"><a href="'+site+'print/'+x.id+'.pdf">Open PDF ↗</a><a href="'+site+'charts/'+x.id+'.svg">Full-size flowchart ↗</a><a href="'+site+'Tech-Roadmaps.pdf">All 100 maps ↗</a></div><h2>Learning roadmap <small id="progress" role="status"></small></h2><p>Check each module as you practice. Complete a level when you can answer its checkpoint. If you get stuck, revisit that row and try the task again.</p><div class="jumpto">'+levels.map((s,i)=>'<button type="button" data-go="'+i+'">'+s+'</button>').join('')+'</div>'+x.flow.map(([steps,q],i)=>'<section class="routebox" tabindex="-1" id="level-'+i+'"><h3>'+String(i+1).padStart(2,'0')+' · '+levels[i]+'<small id="count-'+i+'"></small></h3><div class="modules">'+steps.map(([topic,bits],j)=>'<label class="unit"><span class="topic"><input type="checkbox" data-level="'+i+'" data-unit="'+j+'" aria-label="'+h(topic)+'" '+(marked(x,i,j)?'checked':'')+'>'+h(topic)+'</span>'+bits.map(a=>'<span class="skill">'+h(a)+'</span>').join('')+'</label>').join('')+'</div><p><b>Project task</b> · '+h(x.parts[i])+'</p><label class="checkline"><input type="checkbox" data-level="'+i+'" data-all="true" '+(stages(x)[i]?'checked':'')+'><span><b>'+levels[i]+' checkpoint</b>'+h(q)+'</span></label><p class="clue">Checking this box completes all three modules. '+(i<3?'Continue to '+levels[i+1].toLowerCase()+' when ready.':'Keep the evidence with your project.')+'</p></section>').join('')
+}
+function bindMap(x){
+ const paint=()=>{one('progress').textContent=unitsDone(x)+' of 12 modules · '+done(x)+' of 4 checkpoints';levels.forEach((_,i)=>{one('count-'+i).textContent=stages(x)[i]?'Complete':x.flow[i][0].filter((_,j)=>marked(x,i,j)).length+' of 3 modules'})};paint();
+ root.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{const el=one('level-'+b.dataset.go);el.focus({preventScroll:true});el.scrollIntoView({block:'start'})});
+ root.querySelectorAll('input[data-level]').forEach(el=>el.onchange=()=>{
+   const i=+el.dataset.level,boxes=one('level-'+i).querySelectorAll('input[data-unit]'),all=one('level-'+i).querySelector('input[data-all]');
+   if(el===all)boxes.forEach(b=>b.checked=all.checked);
+   else if(!el.checked)all.checked=false;
+   boxes.forEach((b,j)=>saved[moduleKey(x,i,j)]=b.checked);
+   saved[x.id+'-'+i]=all.checked;paint();
+   try{localStorage.setItem(key,JSON.stringify(saved))}catch{one('progress').textContent+=' · Session only'}
+ })
 }
 function detail(x){
  heading(x.name);let next=paths.find(y=>y.id===x.next);
- root.innerHTML='<article><a href="#home">← All paths</a><h1>'+h(x.name)+'</h1><p class="lead">'+h(x.project)+'</p><div class="block seed"><p class="stamp">Start here</p><p>'+h(x.seed)+'</p></div><p>'+h(x.setup)+'</p><h2>Roadmap <small id="progress" role="status"></small></h2>'+x.parts.map((t,i)=>'<label class="block step"><input type="checkbox" '+(stages(x)[i]?'checked':'')+'><span><strong>'+(i+1)+' · '+levels[i]+'</strong>'+h(t)+'</span></label>').join('')+'<h2>What to show</h2><p>'+h(x.show)+'</p><h2>Self-check</h2><p>'+h(x.question)+'</p><details><summary>Compare your reasoning</summary><p>'+h(x.answer)+'</p></details>'+src(x)+'<p><a href="#path/'+h(x.next)+'">Next · '+h(next.name)+' →</a></p><a href="'+repo+'paths/'+h(x.id)+'.md">Read on GitHub</a>'+(x.lab?' · <a href="'+repo+'lab/README.md">Sales lab</a>':'')+(sets.some(t=>t.id==='questions/'+x.id)?' · <a href="#questions/'+x.id+'">Five questions</a>':'')+'</article>';
- const count=()=>one('progress').textContent=done(x)+' / 4';count();
- root.querySelectorAll('input').forEach((el,i)=>el.onchange=()=>{saved[x.id+'-'+i]=el.checked;count();try{localStorage.setItem(key,JSON.stringify(saved))}catch{one('progress').textContent+=' · Session only'}})
+ root.innerHTML='<article class="road"><a href="#home">← All paths</a><h1>'+h(x.name)+'</h1><p class="lead">'+h(x.project)+'</p><div class="block seed"><p class="stamp">Start here</p><p>'+h(x.seed)+'</p></div><p>'+h(x.setup)+'</p>'+mapHTML(x)+'<h2>What to show</h2><p>'+h(x.show)+'</p><h2>Self-check</h2><p>'+h(x.question)+'</p><details><summary>Compare your reasoning</summary><p>'+h(x.answer)+'</p></details>'+src(x)+'<p><a href="#path/'+h(x.next)+'">Next · '+h(next.name)+' →</a></p><a href="'+repo+'paths/'+h(x.id)+'.md">Read on GitHub</a>'+(x.lab?' · <a href="'+repo+'lab/README.md">Sales lab</a>':'')+(sets.some(t=>t.id==='questions/'+x.id)?' · <a href="#questions/'+x.id+'">Five questions</a>':'')+'</article>';
+ bindMap(x)
 }
 function menu(id){
  let practice=id==='practice';heading(practice?'Practice':'Questions');
